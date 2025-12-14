@@ -1,0 +1,22 @@
+{
+  "name": "log-collector-script",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "Log Collector",
+    "Cyber Security"
+  ],
+  "author": "Samrat Ghosh",
+  "license": "ISC",
+  "description": "A Javascript file that collects logs from other websites and takes preventive steps against cyber attacks",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "mongoose": "^9.0.1"
+  }
+}

@@ -1,0 +1,21 @@
+const Log = require('../models/Log');
+const detectBruteForce = require('../services/bruteforceService');
+const detectDDoS = require('../services/ddosService');
+
+exports.ingestLog = async (req, res) => {
+  try {
+    const log = new Log({
+      projectId: req.project.projectId,
+      ...req.body
+    });
+
+    await log.save();
+
+    detectBruteForce(log);
+    detectDDoS(log);
+
+    res.status(200).json({ message: 'Log stored successfully' });
+  } catch {
+    res.status(500).json({ message: 'Server error' });
+  }
+};
