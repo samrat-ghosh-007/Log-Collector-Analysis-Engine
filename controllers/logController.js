@@ -1,6 +1,7 @@
 const Log = require('../models/Log');
 const detectBruteForce = require('../services/bruteforceService');
 const detectDDoS = require('../services/ddosService');
+const detectSQLInjection = require('../services/sqlinjectionService')
 
 exports.ingestLog = async (req, res) => {
   try {
@@ -13,6 +14,7 @@ exports.ingestLog = async (req, res) => {
 
     detectBruteForce(log);
     detectDDoS(log);
+    detectSQLInjection(log);
 
     res.status(200).json({ message: 'Log stored successfully' });
   } catch {
