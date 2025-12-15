@@ -12,9 +12,19 @@ exports.ingestLog = async (req, res) => {
 
     await log.save();
 
+    const xssResult = await detectXSSAndHandleAlert(log);
+
+
     detectBruteForce(log);
     detectDDoS(log);
     detectSQLInjection(log);
+    
+
+     if (xssResult?.isXSS) {
+      log.logType = 'SECURITY';
+      log.level = 'HIGH';
+      await log.save();
+    }
 
     res.status(200).json({ message: 'Log stored successfully' });
   } catch {
